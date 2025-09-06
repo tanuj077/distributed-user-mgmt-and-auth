@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package common.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Roles supported in the system.
+enum Role {
+  ROLE_UNSPECIFIED = 0;
+  USER = 1;
+  ADMIN = 2;
+}
+
+// Standard pagination request.
+message PaginationRequest {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+// Standard pagination response.
+message PaginationResponse {
+  int32 total_items = 1;
+  int32 total_pages = 2;
+  int32 current_page = 3;
+}

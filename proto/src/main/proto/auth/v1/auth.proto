@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package auth.v1;
+
+import "common/v1/common.proto";
+
+// Authentication APIs (user login, registration, JWT handling).
+service AuthService {
+  rpc Register (RegisterRequest) returns (RegisterResponse);
+  rpc Login (LoginRequest) returns (LoginResponse);
+  rpc Refresh (RefreshRequest) returns (RefreshResponse);
+  rpc GetJwks (GetJwksRequest) returns (GetJwksResponse);
+}
+
+// Request to register a new user.
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string display_name = 3;
+}
+
+// Response with created user ID.
+message RegisterResponse {
+  string user_id = 1;
+}
+
+// Request to login and get tokens.
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+// Response with access + refresh tokens.
+message LoginResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_in = 3; // seconds until access_token expiry
+}
+
+// Request to refresh tokens.
+message RefreshRequest {
+  string refresh_token = 1;
+}
+
+// Response with new tokens.
+message RefreshResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_in = 3;
+}
+
+// Request to fetch JWKS (JSON Web Key Set).
+message GetJwksRequest {}
+
+// Response with public signing keys (simplified).
+message GetJwksResponse {
+  repeated string keys = 1;
+}

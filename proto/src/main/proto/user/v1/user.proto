@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package user.v1;
+
+import "common/v1/common.proto";
+
+// User management APIs (profiles, roles).
+service UserService {
+  rpc GetUser (GetUserRequest) returns (GetUserResponse);
+  rpc ListUsers (ListUsersRequest) returns (ListUsersResponse);
+  rpc UpdateUser (UpdateUserRequest) returns (UpdateUserResponse);
+  rpc AssignRoles (AssignRolesRequest) returns (AssignRolesResponse);
+}
+
+// A user entity.
+message User {
+  string id = 1;
+  string email = 2;
+  string display_name = 3;
+  repeated common.v1.Role roles = 4;
+}
+
+// Request to fetch one user.
+message GetUserRequest {
+  string id = 1;
+}
+
+// Response with one user.
+message GetUserResponse {
+  User user = 1;
+}
+
+// Request to list users with pagination.
+message ListUsersRequest {
+  common.v1.PaginationRequest pagination = 1;
+}
+
+// Response with users and pagination info.
+message ListUsersResponse {
+  repeated User users = 1;
+  common.v1.PaginationResponse pagination = 2;
+}
+
+// Request to update user profile.
+message UpdateUserRequest {
+  string id = 1;
+  string display_name = 2;
+}
+
+// Response after update.
+message UpdateUserResponse {
+  User user = 1;
+}
+
+// Request for assigning roles to a user.
+message AssignRolesRequest {
+  string user_id = 1;
+  repeated common.v1.Role roles = 2;
+}
+
+// Response after assigning roles.
+message AssignRolesResponse {
+  User user = 1;
+}

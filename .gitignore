@@ -1,0 +1,28 @@
+# Maven build output
+target/
+**/target/
+
+# IntelliJ IDEA / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code
+.vscode/
+
+# MacOS
+.DS_Store
+
+# Logs
+*.log
+
+# Java
+*.class
+
+# Generated protobuf / gRPC sources (already inside target, but double safe)
+**/generated-sources/
+
+# Env files
+.env
